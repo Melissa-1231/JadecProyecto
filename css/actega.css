@@ -1,308 +1,1224 @@
 /* =============================================================================
-   TINTAS.CSS — Estilos específicos para la página de Tintas Flexo
-   ========================================================================== */
+   ACTEGA.CSS — Estilos modulares (Mobile-First) para actega.html
+   Homologado al Design System corporativo de JADEC (style.css + premium-core.css)
+   Paleta oficial: Navy (#07172B / #0A2540), Cian (#00A8E8 / #0077B6),
+   Verde (#20BF55 / #179A45) y Beige (#F4F3ED)
+   ============================================================================= */
+
+body.actega-page {
+  font-family: var(--font-family);
+  background-color: var(--p-beige);
+  color: var(--p-ink);
+  overflow-x: hidden;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
 /* =============================================================================
-   ENCABEZADO ESPECÍFICO DE LA PÁGINA TINTAS
-   ========================================================================== */
+   1. ENCABEZADO Y SUBNAVEGACIÓN (Mobile-First)
+   ============================================================================= */
 header.site-header {
-  background: var(--white);
-  border-bottom: 1px solid var(--line);
-  padding: 16px 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--p-line);
+  padding: 12px 0;
   position: sticky;
   top: 0;
   z-index: 100;
 }
+
 .nav-bar-custom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  gap: 12px 16px;
 }
+
 .nav-izq {
   display: flex;
   align-items: center;
 }
-.nav-centro {
-  display: flex;
+
+.brand-link {
+  display: inline-flex;
   align-items: center;
-  gap: 30px;
-}
-.nav-titulo {
-  font-family: 'Big Shoulders Display', sans-serif;
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--ink);
-  letter-spacing: 0.05em;
-}
-.nav-links {
-  display: flex;
-  gap: 20px;
-}
-.nav-links a {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
   text-decoration: none;
-  transition: color 0.25s ease;
 }
-.nav-links a:hover {
-  color: var(--orange);
+
+.logo-jadec {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
 }
+
+.logo-actega {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
 .nav-der {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
 }
 
-/* --- ESTILOS DEL BOTÓN DE REGRESAR (AQUÍ SE ARREGLA LA FLECHA GIGANTE) --- */
-.site-header .btn-ghost {
-  display: inline-flex;
+.nav-centro {
+  order: 3;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border: 1px solid var(--steel);
-  color: var(--ink);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: 4px;
-  transition: all 0.25s ease;
-}
-.site-header .btn-ghost:hover {
-  background: var(--steel);
-  color: var(--white);
+  justify-content: center;
+  gap: 10px 20px;
+  padding-top: 10px;
+  border-top: 1px solid var(--p-line-soft);
 }
 
-/* Obligamos al SVG a medir 16 pixeles */
-.site-header .btn-ghost svg {
+.nav-titulo {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-royal-blue);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--p-cyan-deep);
+}
+
+.site-header .btn-regresar {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--p-ink);
+  border-color: var(--p-line);
+  border-radius: 980px;
+}
+
+.site-header .btn-regresar:hover,
+.site-header .btn-regresar:focus-visible {
+  background: var(--p-navy);
+  border-color: var(--p-navy);
+  color: var(--p-white);
+}
+
+.site-header .btn-regresar svg {
   width: 16px;
   height: 16px;
   fill: currentColor;
+  flex-shrink: 0;
 }
 
-/* Responsivo para el encabezado secundario */
-@media (max-width: 860px) {
-  .nav-bar-custom {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-  }
-  .nav-centro {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 16px;
-  }
+/* Elementos exclusivos de móvil ocultos en escritorio */
+.actega-hamburger,
+.nav-mobile-regresar {
+  display: none;
 }
 
-/* ---------- Hero Secundario ---------- */
+/* =============================================================================
+   2. HERO BANNER (Paleta Navy + Cian + Verde JADEC)
+   ============================================================================= */
 .hero-subpage {
-  background: linear-gradient(to right, var(--ink) 0%, var(--ink) 45%, rgba(30,16,84,0) 85%), url('../assets/maquina-4.webp') right center / cover no-repeat, var(--ink);
-  color: var(--white);
-  padding: 64px 0;
-  border-bottom: 4px solid var(--steel);
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(7, 23, 43, 0.96) 0%,
+      rgba(10, 37, 64, 0.88) 60%,
+      rgba(7, 23, 43, 0.65) 100%
+    ),
+    url('../assets/inicio-2.webp') center bottom / cover no-repeat,
+    var(--p-navy);
+  color: var(--p-white);
+  padding: 56px 0;
+  border-bottom: 4px solid var(--color-accent-green);
   position: relative;
-  min-height: 400px;
   display: flex;
   align-items: center;
 }
-.hero-content {
-  max-width: 50%;
-  text-align: left;
+
+.hero-wrap {
   position: relative;
   z-index: 2;
 }
-.eyebrow-hero {
-  /* Antes var(--steel): azul acero sobre el azul DAKA daba 2,4:1, muy por debajo
-     del 4,5:1 de WCAG AA. Se unifica con el naranja que ya usan los rótulos
-     equivalentes de index.html, actega.html y flexografia.html (4,46:1). */
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  color: var(--orange);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-.hero-subpage h1 {
-  font-family: 'Big Shoulders Display', sans-serif;
-  font-size: 48px;
-  font-weight: 900;
-  margin-bottom: 12px;
-  line-height: 1.05;
-}
-.hero-subpage p {
-  font-size: 18px;
-  color: var(--paper-2);
+
+.hero-content {
+  width: 100%;
   max-width: 100%;
+  text-align: left;
 }
 
-/* ---------- Banner Full Screen ---------- */
+.eyebrow-hero {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-cyan-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.hero-subpage h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.35rem);
+  font-weight: 800;
+  color: var(--p-white);
+  margin-bottom: 18px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.hero-subpage p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #D8E3EE;
+  margin-bottom: 28px;
+}
+
+.hero-actega-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-hero-outline {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--p-white);
+  border: 1px solid var(--p-line-dark);
+}
+
+.btn-hero-outline:hover,
+.btn-hero-outline:focus-visible {
+  background: var(--p-white);
+  color: var(--p-navy);
+  border-color: var(--p-white);
+}
+
+/* =============================================================================
+   3. CONTENIDO PRINCIPAL Y BANNER LABORATORIO
+   ============================================================================= */
+.actega-main {
+  background-color: var(--p-beige);
+  flex: 1;
+}
+
 .banner-full-width {
   width: 100%;
-  height: 70vh; 
-  min-height: 500px;
+  height: 280px;
   overflow: hidden;
-  margin: 0;
-  padding: 0;
-  display: block;
+  background-color: var(--p-navy);
 }
+
 .banner-full-width img {
   width: 100%;
   height: 100%;
-  object-fit: cover; 
-  object-position: center center; 
+  object-fit: cover;
+  object-position: center center;
   display: block;
 }
-.sec-padding { padding: 64px 0; }
 
-/* ---------- Grid Dinámico 2x2 Tintas Base Agua ---------- */
+/* =============================================================================
+   4. SECCIÓN BASE AGUA — GRID DE TARJETAS 2x2
+   ============================================================================= */
+.sec-agua {
+  padding: 56px 0 24px;
+  scroll-margin-top: 110px;
+}
+
+.sec-heading-group {
+  margin-bottom: 32px;
+}
+
+.sec-kicker {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p-cyan-deep);
+  margin-bottom: 10px;
+}
+
+.sec-agua-title {
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  font-weight: 700;
+  color: var(--p-ink);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
 .agua-grid-dinamico {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  grid-template-columns: 1fr;
+  gap: 24px;
   width: 100%;
 }
+
 .tarjeta-agua-hover {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  min-height: 450px;
+  border-radius: var(--p-radius);
+  min-height: 340px;
   display: flex;
   align-items: flex-end;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  transition: all 0.4s ease;
-  cursor: pointer;
-  background: #000;
-  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--p-dur) var(--p-ease), box-shadow var(--p-dur) var(--p-ease), border-color var(--p-dur) var(--p-ease);
+  background: var(--p-navy);
+  border: 1px solid var(--p-line);
 }
+
 .tarjeta-bg-img {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
+
 .tarjeta-bg-img img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.6s ease, opacity 0.6s ease; opacity: 0.8;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.86;
+  transition: transform 0.7s var(--p-ease), opacity 0.5s ease;
 }
+
 .tarjeta-contenido {
-  position: relative; z-index: 2; padding: 40px; width: 100%;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.6) 50%, transparent 100%);
-  color: var(--white); transform: translateY(0); transition: transform 0.4s ease;
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+  width: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(7, 23, 43, 0.96) 0%,
+    rgba(7, 23, 43, 0.78) 60%,
+    transparent 100%
+  );
+  color: var(--p-white);
 }
+
+.especial-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-cyan-blue);
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
 .tarjeta-contenido h3 {
-  font-family: 'Big Shoulders Display', sans-serif; font-size: 32px; font-weight: 900;
-  color: var(--white); margin-bottom: 8px; line-height: 1.1; letter-spacing: 0.03em;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--p-white);
+  margin-bottom: 8px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
+
 .tarjeta-contenido p {
-  font-size: 15px; color: var(--paper-2); line-height: 1.6;
+  font-size: 0.95rem;
+  color: #E2EBF3;
+  line-height: 1.6;
 }
+
 .tarjeta-agua-hover:hover {
-  transform: translateY(-10px); box-shadow: 0 20px 40px rgba(30, 16, 84, 0.25); border-color: var(--orange);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -24px rgba(7, 23, 43, 0.35);
+  border-color: var(--color-accent-green);
 }
+
 .tarjeta-agua-hover:hover .tarjeta-bg-img img {
-  transform: scale(1.08); opacity: 1;
+  transform: scale(1.05);
+  opacity: 0.95;
 }
 
-/* ---------- Banner Separador Fullscreen ---------- */
+/* =============================================================================
+   5. BANNER SEPARADOR BASE UV
+   ============================================================================= */
 .banner-separador-fullscreen {
-  width: 100%; margin: 64px 0 48px; padding: 90px 20px;
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  background: linear-gradient(90deg, rgba(30,16,84, 0.85) 0%, rgba(30,16,84, 0.4) 100%), url('../assets/especiales-1.webp') center/cover no-repeat;
-}
-.banner-separador-fullscreen h2 {
-  font-family: 'Big Shoulders Display', sans-serif; font-size: 46px; 
-  color: var(--white); margin: 0; text-transform: uppercase;
-  letter-spacing: 0.03em; text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  width: 100%;
+  margin: 56px 0 40px;
+  padding: 64px 0;
+  text-align: center;
+  scroll-margin-top: 100px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 23, 43, 0.93) 0%,
+      rgba(10, 37, 64, 0.72) 100%
+    ),
+    url('../assets/barniz-4.webp') center / cover no-repeat,
+    var(--p-navy);
+  border-top: 3px solid var(--color-cyan-blue);
+  border-bottom: 3px solid var(--color-accent-green);
 }
 
-/* ---------- Carrusel UV ---------- */
+.banner-separador-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-cyan-blue);
+  margin-bottom: 10px;
+}
+
+.banner-separador-fullscreen h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.85rem);
+  font-weight: 800;
+  color: var(--p-white);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+/* =============================================================================
+   6. CARRUSELES BASE UV Y LED (3 BLOQUES APILADOS)
+   ============================================================================= */
+.sec-uv-carruseles {
+  padding-bottom: 32px;
+}
+
+.carousel-block {
+  margin-bottom: 48px;
+}
+
+.carousel-section-title {
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem);
+  font-weight: 800;
+  color: var(--color-royal-blue);
+  margin-bottom: 18px;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  scroll-margin-top: 110px;
+}
+
 .uv-carousel-wrapper {
-  position: relative; overflow: hidden; border-radius: 4px;
-  background: var(--ink); border: 1px solid var(--line);
-  box-shadow: 0 10px 30px rgba(30, 16, 84, 0.08);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--p-radius);
+  background: var(--p-navy);
+  border: 1px solid var(--p-line);
+  box-shadow: var(--shadow-lg);
+  touch-action: pan-y;
 }
+
 .uv-carousel-track {
-  display: flex; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); width: 100%;
+  display: flex;
+  width: 100%;
+  transition: transform 0.5s var(--p-ease);
+  will-change: transform;
 }
+
 .uv-slide {
-  min-width: 100%; position: relative; height: 500px; background: #000;
+  min-width: 100%;
+  flex: 0 0 100%;
+  position: relative;
+  height: 420px;
+  background: var(--p-navy);
+  overflow: hidden;
 }
+
 .uv-slide img {
-  width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: transform 0.8s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+  transition: transform 0.8s var(--p-ease);
+  user-select: none;
+  -webkit-user-drag: none;
 }
-.uv-carousel-wrapper:hover .uv-slide img { transform: scale(1.03); }
+
+.uv-carousel-wrapper:hover .uv-slide img {
+  transform: scale(1.03);
+}
+
 .uv-slide-caption {
-  position: absolute; bottom: 48px; left: 48px; max-width: 550px;
-  background: rgba(30, 16, 84, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  padding: 32px; border-left: 4px solid var(--orange); border-radius: 2px;
-  color: var(--white); box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 58px;
+  background: rgba(7, 23, 43, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 20px;
+  border-left: 4px solid var(--color-accent-green);
+  border-radius: var(--radius-md);
+  color: var(--p-white);
+  box-shadow: 0 12px 28px rgba(7, 23, 43, 0.35);
 }
-.uv-slide-caption h3 {
-  font-family: 'Big Shoulders Display', sans-serif; font-size: 38px; font-weight: 900;
-  margin: 12px 0; line-height: 1.1; color: var(--white);
+
+.especial-tag--pill {
+  color: var(--p-white);
+  background: var(--p-green-deep);
+  padding: 4px 12px;
+  border-radius: 980px;
+  margin-bottom: 10px;
+  font-size: 0.72rem;
 }
-.uv-slide-caption p { font-size: 15px; color: var(--paper); line-height: 1.6; }
+
+.uv-slide-caption h4 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+  line-height: 1.15;
+  color: var(--p-white);
+  letter-spacing: -0.02em;
+}
+
+.uv-slide-caption p {
+  font-size: 0.92rem;
+  color: #D8E3EE;
+  line-height: 1.55;
+  margin: 0;
+}
 
 .uv-nav-btn {
-  position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px;
-  border-radius: 50%; background: rgba(255, 255, 255, 0.9); border: none;
-  color: var(--ink); font-size: 20px; cursor: pointer; z-index: 10;
-  transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--p-line);
+  color: var(--p-navy);
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
 }
-.uv-nav-btn:hover { background: var(--orange); color: var(--white); transform: translateY(-50%) scale(1.05); }
-.uv-nav-btn.prev { left: 24px; }
-.uv-nav-btn.next { right: 24px; }
+
+.uv-nav-btn:hover,
+.uv-nav-btn:focus-visible {
+  background: var(--color-accent-green);
+  border-color: var(--color-accent-green);
+  color: var(--p-white);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.uv-nav-btn.prev {
+  left: 12px;
+}
+
+.uv-nav-btn.next {
+  right: 12px;
+}
 
 .uv-dots {
-  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 10px; z-index: 10; background: rgba(0, 0, 0, 0.4);
-  padding: 8px 16px; border-radius: 20px;
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  background: rgba(7, 23, 43, 0.72);
+  padding: 8px 14px;
+  border-radius: 980px;
 }
-.uv-dot {
-  width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4);
-  cursor: pointer; transition: all 0.3s;
-}
-.uv-dot.active { background: var(--orange); width: 24px; border-radius: 10px; }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 860px) {
-  .hero-subpage {
-    background: linear-gradient(to bottom, var(--ink) 0%, var(--ink) 60%, rgba(30,16,84,0) 100%), url('../assets/maquina-4.webp') bottom center / auto 50% no-repeat, var(--ink);
-    min-height: auto; padding: 48px 0;
-  }
-  .hero-content { width: 100%; max-width: 100%; }
-  .banner-full-width { height: 350px; }
-  .agua-grid-dinamico { grid-template-columns: 1fr; gap: 24px; }
-  .tarjeta-agua-hover { min-height: 350px; }
-  .tarjeta-contenido { padding: 24px; }
-  .tarjeta-contenido h3 { font-size: 26px; }
-  .banner-separador-fullscreen { padding: 50px 20px; margin: 40px 0 32px; }
-  .banner-separador-fullscreen h2 { font-size: 30px; }
-  .uv-slide { height: 420px; }
-  .uv-slide-caption { left: 20px; right: 20px; bottom: 60px; padding: 24px; }
-  .uv-slide-caption h3 { font-size: 28px; }
-  .uv-nav-btn { width: 40px; height: 40px; font-size: 16px; }
-  .uv-nav-btn.prev { left: 12px; }
-  .uv-nav-btn.next { right: 12px; }
+.uv-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.3s var(--p-ease), background-color 0.3s ease, border-radius 0.3s ease;
 }
+
+.uv-dot.active {
+  background: var(--color-accent-green);
+  width: 24px;
+  border-radius: 980px;
+}
+
 /* =============================================================================
-   PIE DE PÁGINA (CENEFA FINAL)
-   ========================================================================== */
-.site-footer {
-  background-color: var(--ink); 
-  color: var(--white);
-  text-align: center;
-  padding: 40px 20px;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Línea sutil de separación opcional */
-}
-.site-footer p {
+   7. CENEFA FINAL CORPORATIVA (Cierre de Página)
+   ============================================================================= */
+.actega-footer-strip {
+  width: 100%;
   margin: 0;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  opacity: 0.9;
+  margin-top: auto;
+  background-color: var(--p-navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 26px 0;
+  text-align: center;
+}
+
+.actega-footer-text {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #C7D3DF;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+}
+
+/* =============================================================================
+   8. BREAKPOINTS TABLET Y ESCRITORIO (Mobile-First)
+   ============================================================================= */
+@media (min-width: 768px) {
+  .wrap {
+    padding: 0 24px;
+  }
+
+  .banner-full-width {
+    height: 50vh;
+    min-height: 380px;
+  }
+
+  .agua-grid-dinamico {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .tarjeta-agua-hover {
+    min-height: 410px;
+  }
+
+  .tarjeta-contenido {
+    padding: 32px;
+  }
+
+  .tarjeta-contenido h3 {
+    font-size: 1.85rem;
+  }
+
+  .banner-separador-fullscreen {
+    padding: 80px 0;
+    margin: 64px 0 48px;
+  }
+
+  .uv-slide {
+    height: 480px;
+  }
+
+  .uv-slide-caption {
+    left: 40px;
+    right: auto;
+    bottom: 48px;
+    max-width: 540px;
+    padding: 28px 32px;
+  }
+
+  .uv-slide-caption h4 {
+    font-size: 1.9rem;
+  }
+
+  .uv-nav-btn {
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 19px;
+  }
+
+  .uv-nav-btn.prev {
+    left: 20px;
+  }
+
+  .uv-nav-btn.next {
+    right: 20px;
+  }
+}
+
+@media (min-width: 960px) {
+  header.site-header {
+    padding: 14px 0;
+  }
+
+  .nav-bar-custom {
+    flex-wrap: nowrap;
+  }
+
+  .logo-jadec {
+    height: 48px;
+  }
+
+  .logo-actega {
+    height: 34px;
+  }
+
+  .nav-centro {
+    order: 0;
+    width: auto;
+    border-top: none;
+    padding-top: 0;
+    gap: 28px;
+  }
+
+  .nav-links {
+    gap: 24px;
+  }
+
+  .nav-der {
+    gap: 20px;
+  }
+
+  .hero-subpage {
+    background:
+      linear-gradient(
+        to right,
+        rgba(7, 23, 43, 0.97) 0%,
+        rgba(10, 37, 64, 0.92) 48%,
+        rgba(7, 23, 43, 0.25) 90%
+      ),
+      url('../assets/inicio-2.webp') right center / cover no-repeat,
+      var(--p-navy);
+    padding: 76px 0;
+    min-height: 440px;
+  }
+
+  .hero-content {
+    max-width: 56%;
+  }
+
+  .banner-full-width {
+    height: 62vh;
+    min-height: 460px;
+  }
+
+  .sec-agua {
+    padding: 72px 0 24px;
+    scroll-margin-top: 84px;
+  }
+
+  .agua-grid-dinamico {
+    gap: 32px;
+  }
+
+  .tarjeta-agua-hover {
+    min-height: 440px;
+    border-radius: var(--p-tile);
+  }
+
+  .tarjeta-contenido {
+    padding: 36px;
+  }
+
+  .carousel-block {
+    margin-bottom: 64px;
+  }
+
+  .carousel-section-title {
+    scroll-margin-top: 84px;
+  }
+
+  .uv-carousel-wrapper {
+    border-radius: var(--p-tile);
+  }
+
+  .uv-slide {
+    height: 520px;
+  }
+
+  .uv-slide-caption {
+    left: 48px;
+    max-width: 560px;
+    padding: 32px 36px;
+  }
+
+  .uv-slide-caption h4 {
+    font-size: 2.05rem;
+  }
+
+  .uv-nav-btn {
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  .uv-nav-btn.prev {
+    left: 24px;
+  }
+
+  .uv-nav-btn.next {
+    right: 24px;
+  }
+
+  .uv-dots {
+    bottom: 24px;
+    padding: 8px 16px;
+  }
+}
+
+/* =============================================================================
+   9. OPTIMIZACIÓN EXCLUSIVA PARA MÓVIL (320px – 768px)
+   Encapsulada en @media (max-width: 768px) para conservar escritorio intacto
+   ============================================================================= */
+@media (max-width: 768px) {
+  html,
+  body.actega-page {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .wrap,
+  .actega-main,
+  .actega-main > section,
+  .actega-main > div,
+  .topbar-container,
+  .actega-footer-strip {
+    max-width: 100%;
+  }
+
+  .wrap {
+    padding: 0 16px;
+  }
+
+  /* Topbar compacta sin desbordamiento */
+  .topbar {
+    height: auto;
+    padding: 8px 0;
+  }
+
+  .topbar-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 0 14px;
+  }
+
+  .topbar-brand-meta,
+  .topbar-tech-contact {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+    font-size: 0.7rem;
+  }
+
+  /* Header y Menú Hamburguesa de 3 Rayas (esquina superior derecha) */
+  header.site-header {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 10px 0;
+  }
+
+  .nav-bar-custom {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 10px;
+  }
+
+  .logo-jadec {
+    height: 34px;
+    max-width: 120px;
+  }
+
+  .logo-actega {
+    height: 22px;
+    max-width: 84px;
+  }
+
+  .nav-der {
+    margin-left: auto;
+    gap: 10px;
+  }
+
+  .btn-regresar--desktop {
+    display: none;
+  }
+
+  .actega-hamburger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--p-line);
+    background: var(--p-white);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .actega-hamburger:hover,
+  .actega-hamburger:focus-visible,
+  .actega-hamburger.is-active {
+    background: var(--p-beige);
+    border-color: var(--p-cyan-deep);
+  }
+
+  .actega-hamburger-bar {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 2px;
+    background-color: var(--p-navy);
+    transition: transform 0.3s var(--p-ease), opacity 0.22s ease;
+    transform-origin: center;
+  }
+
+  .actega-hamburger.is-active .actega-hamburger-bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+
+  .actega-hamburger.is-active .actega-hamburger-bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .actega-hamburger.is-active .actega-hamburger-bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+
+  /* Menú desplegable suave */
+  .nav-centro {
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 0;
+    margin-top: 0;
+    border-top: 0 solid transparent;
+    transform: translateY(-6px);
+    transition:
+      max-height 0.36s var(--p-ease),
+      opacity 0.26s ease,
+      transform 0.3s var(--p-ease),
+      padding 0.3s ease,
+      margin-top 0.3s ease,
+      visibility 0.36s;
+  }
+
+  .nav-centro.is-open {
+    max-height: 360px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    margin-top: 10px;
+    padding: 14px 0 6px;
+    border-top: 1px solid var(--p-line);
+  }
+
+  .nav-titulo {
+    text-align: center;
+    font-size: 0.78rem;
+    margin-bottom: 4px;
+    color: var(--p-cyan-deep);
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--p-ink);
+    border-radius: 10px;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .nav-links a:hover,
+  .nav-links a:active {
+    background: var(--p-beige);
+    color: var(--p-cyan-deep);
+  }
+
+  .nav-mobile-regresar {
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 6px;
+  }
+
+  /* Hero adaptado para celular */
+  .hero-subpage {
+    padding: 36px 0 40px;
+    min-height: auto;
+  }
+
+  .eyebrow-hero {
+    font-size: 0.72rem;
+    margin-bottom: 10px;
+  }
+
+  .hero-subpage h1 {
+    font-size: clamp(1.65rem, 6vw, 2.1rem);
+    line-height: 1.12;
+    margin-bottom: 12px;
+  }
+
+  .hero-subpage p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .hero-actega-ctas {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-actega-ctas .btn {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  /* Cenefas ajustadas al 100% sin espacios en blanco ni recortes bruscos */
+  .banner-full-width {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 180px;
+    max-height: 240px;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .banner-full-width img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .banner-separador-fullscreen {
+    width: 100%;
+    margin: 36px 0 28px;
+    padding: 40px 0;
+    scroll-margin-top: 72px;
+  }
+
+  .banner-separador-kicker {
+    font-size: 0.7rem;
+    margin-bottom: 8px;
+  }
+
+  .banner-separador-fullscreen h2 {
+    font-size: clamp(1.4rem, 5.5vw, 1.85rem);
+    line-height: 1.16;
+  }
+
+  /* Tarjetas Base Agua: 1 columna, alta legibilidad */
+  .sec-agua {
+    padding: 40px 0 16px;
+    scroll-margin-top: 72px;
+  }
+
+  .sec-heading-group {
+    margin-bottom: 22px;
+  }
+
+  .sec-agua-title {
+    font-size: clamp(1.5rem, 5.8vw, 1.9rem);
+  }
+
+  .agua-grid-dinamico {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .tarjeta-agua-hover {
+    min-height: 290px;
+    border-radius: 16px;
+  }
+
+  .tarjeta-contenido {
+    padding: 20px 18px;
+    background: linear-gradient(
+      to top,
+      rgba(7, 23, 43, 0.98) 0%,
+      rgba(7, 23, 43, 0.86) 64%,
+      rgba(7, 23, 43, 0.12) 100%
+    );
+  }
+
+  .especial-tag {
+    font-size: 0.68rem;
+  }
+
+  .tarjeta-contenido h3 {
+    font-size: 1.4rem;
+  }
+
+  .tarjeta-contenido p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* Carruseles Base UV y LED: imagen libre arriba, caja informativa debajo sin tapar producto */
+  .carousel-block {
+    margin-bottom: 36px;
+  }
+
+  .carousel-section-title {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    scroll-margin-top: 72px;
+  }
+
+  .uv-carousel-wrapper {
+    border-radius: 16px;
+  }
+
+  .uv-slide {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .uv-slide img {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+    flex-shrink: 0;
+    opacity: 0.95;
+  }
+
+  .uv-slide-caption {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    max-width: 100%;
+    width: 100%;
+    background: var(--p-navy);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 0;
+    border-left: 4px solid var(--color-accent-green);
+    padding: 18px 16px 54px;
+    box-shadow: none;
+  }
+
+  .uv-slide-caption h4 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+  }
+
+  .uv-slide-caption p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .uv-nav-btn {
+    top: 108px;
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .uv-nav-btn.prev {
+    left: 10px;
+  }
+
+  .uv-nav-btn.next {
+    right: 10px;
+  }
+
+  .uv-dots {
+    bottom: 14px;
+    padding: 6px 12px;
+    gap: 8px;
+  }
+
+  .uv-dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .uv-dot.active {
+    width: 22px;
+  }
+
+  /* Cenefa final corporativa en móvil (cierre limpio al borde inferior) */
+  .actega-footer-strip {
+    width: 100%;
+    margin: 0;
+    margin-top: auto;
+    padding: 22px 0;
+  }
+
+  .actega-footer-strip .wrap {
+    padding: 0 20px;
+  }
+
+  .actega-footer-text {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 380px) {
+  .wrap {
+    padding: 0 12px;
+  }
+
+  .logo-jadec {
+    height: 28px;
+    max-width: 104px;
+  }
+
+  .logo-actega {
+    height: 18px;
+    max-width: 72px;
+  }
+
+  .nav-der {
+    gap: 8px;
+  }
+
+  .actega-hamburger {
+    width: 40px;
+    height: 40px;
+  }
 }
